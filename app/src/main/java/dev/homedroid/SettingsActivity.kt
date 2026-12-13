@@ -192,6 +192,21 @@ class SettingsActivity : MobileActivity() {
             s.done(); s.show()
         }.view)
 
+        val isColorOs = Build.MANUFACTURER.equals("OPPO", ignoreCase = true) ||
+            Build.MANUFACTURER.equals("OnePlus", ignoreCase = true) ||
+            Build.MANUFACTURER.equals("realme", ignoreCase = true)
+        if (isColorOs) phone.item(design.listRow(Icon.Info, getString(R.string.settings_coloros), getString(R.string.settings_coloros_body)) {
+            val s = design.sheet(getString(R.string.settings_coloros), getString(R.string.settings_coloros_sheet_body))
+            s.body.addView(design.text(getString(R.string.coloros_tip), TypeStyle.BodyMedium, p.onSurfaceVariant).apply {
+                setTextIsSelectable(true); background = design.shape(p.surfaceHighest, Shape.MD)
+                setPadding(design.dp(Space.MD), design.dp(Space.MD), design.dp(Space.MD), design.dp(Space.MD))
+            }, design.lp(top = Space.SM))
+            s.action(getString(R.string.coloros_open_settings)) {
+                systemSettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+            s.done(); s.show()
+        }.view)
+
         // About
         val about = design.group(page, getString(R.string.settings_about))
         about.item(design.listRow(Icon.Download, getString(R.string.settings_updates), getString(R.string.settings_updates_body), Trailing.External) { DashboardActivity.open(this, "settings") }.view)
