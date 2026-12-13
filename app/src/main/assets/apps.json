@@ -1221,5 +1221,21 @@
                                         "requests"
                                     ]
                    }
+    },
+    {
+        "id":  "btc-solo",
+        "name":  "Bitcoin Solo Cluster (Oppo + PC + Tablettes)",
+        "description":  "Mineur solo SHA-256d (2 coeurs) + tableau de bord central (port 8094) regroupant le hashrate de votre Oppo Reno 10, vos PC et vos tablettes sous une seule adresse Bitcoin.",
+        "port":  8094,
+        "size":  "≈ 25 MB",
+        "install":  "apk add --no-cache git build-base automake autoconf libtool curl-dev openssl-dev jansson-dev python3\nmkdir -p /var/lib/btc-solo\nif [ ! -x /var/lib/btc-solo/minerd ]; then\n  git clone --depth 1 https://github.com /tmp/cpuminer\n  cd /tmp/cpuminer \u0026\u0026 ./autogen.sh \u0026\u0026 ./configure CFLAGS=\"-O3\" \u0026\u0026 make -j4 \u0026\u0026 cp minerd /var/lib/btc-solo/\n  rm -rf /tmp/cpuminer\nfi\npython3 -c \u0027\nimport json, pathlib\nb = pathlib.Path(\"/var/lib/btc-solo\")\n(b/\"config.json\").write_text(json.dumps({\"pool\":\"stratum+tcp://public-pool.io:21496\",\"wallet\":\"VOTRE_ADRESSE_BITCOIN_ICI\",\"threads\":2},indent=2))\n(b/\"ui.py\").write_text(\"import http.server,socketserver,json,os,urllib.request\\nC=\\\"/var/lib/btc-solo/config.json\\\"; L=\\\"/var/lib/btc-solo/miner.log\\\"\\nclass H(http.server.BaseHTTPRequestHandler):\\n def do_GET(self):\\n  c=json.load(open(C)); w=c[\\x27wallet\\x27]; pl=c[\\x27pool\\x27]; lg=open(L).read()[-1800:] if os.path.exists(L) else \\\"Demarrage...\\\"\\n  st=\\\"Configurez votre adresse bc1... dans config.json\\\"\\n  if w.startswith(\\\"bc1\\\") or w.startswith(\\\"1\\\") or w.startswith(\\\"3\\\"):\\n   try: st=urllib.request.urlopen(f\\\"https://public-pool.io{w}\\\",timeout=4).read().decode()\\n   except Exception as e: st=f\\\"API Pool: {e}\\\"\\n  html=f\\\"\u003cmeta charset=utf-8\u003e\u003cmeta name=viewport content=\\x27width=device-width,initial-scale=1\\x27\u003e\u003cmeta http-equiv=refresh content=15\u003e\u003cbody style=font-family:system-ui;background:#0d1117;color:#e6edf3;padding:16px;max-width:820px;margin:auto\u003e\u003ch2\u003eCluster Bitcoin Solo (Oppo + PC + Tablettes)\u003c/h2\u003e\u003cp\u003e\u003cb\u003eAdresse BTC :\u003c/b\u003e \u003ccode\u003e{w}\u003c/code\u003e\u003cbr\u003e\u003cb\u003ePool :\u003c/b\u003e \u003ccode\u003e{pl}\u003c/code\u003e\u003c/p\u003e\u003ch3\u003e1. Connecter vos autres PC (Windows / Linux / macOS)\u003c/h3\u003e\u003cpre style=background:#161b22;padding:10px;border-radius:8px;overflow:auto\u003eminerd -a sha256d -o {pl} -u {w}.MonPC -p x -t 4\u003c/pre\u003e\u003ch3\u003e2. Connecter vos autres tablettes / telephones\u003c/h3\u003e\u003cp\u003eInstallez ce meme module Homedroid (ou Termux + cpuminer) avec :\u003cbr\u003e\u003ccode\u003e{w}.Tablette\u003c/code\u003e\u003c/p\u003e\u003ch3\u003e3. Statut cumule de tous vos appareils sur la pool\u003c/h3\u003e\u003cpre style=background:#161b22;padding:10px;border-radius:8px;overflow:auto\u003e{st}\u003c/pre\u003e\u003ch3\u003e4. Journal local (Oppo Reno 10)\u003c/h3\u003e\u003cpre style=background:#161b22;padding:10px;border-radius:8px;overflow:auto\u003e{lg}\u003c/pre\u003e\u003c/body\u003e\\\"\\n  self.send_response(200); self.send_header(\\\"Content-Type\\\",\\\"text/html;charset=utf-8\\\"); self.end_headers(); self.wfile.write(html.encode())\\nsocketserver.TCPServer((\\\"0.0.0.0\\\",8094),H).serve_forever()\\n\")\n\u0027\nprintf \u0027#!/bin/sh\\n/usr/bin/python3 /var/lib/btc-solo/ui.py \u0026\\nW=$(python3 -c \"import json;print(json.load(open(\\x27/var/lib/btc-solo/config.json\\x27))[\\x27wallet\\x27])\")\\nP=$(python3 -c \"import json;print(json.load(open(\\x27/var/lib/btc-solo/config.json\\x27))[\\x27pool\\x27])\")\\nT=$(python3 -c \"import json;print(json.load(open(\\x27/var/lib/btc-solo/config.json\\x27))[\\x27threads\\x27])\")\\nexec /var/lib/btc-solo/minerd -a sha256d -o \"$P\" -u \"$W.OppoReno10\" -p x -t \"$T\" \u003e /var/lib/btc-solo/miner.log 2\u003e\u00261\\n\u0027 \u003e /var/lib/btc-solo/start.sh\nchmod +x /var/lib/btc-solo/start.sh",
+        "uninstall":  "rm -rf /var/lib/btc-solo",
+        "data":  [
+                     "/var/lib/btc-solo"
+                 ],
+        "run":  [
+                    "/bin/sh",
+                    "/var/lib/btc-solo/start.sh"
+                ]
     }
 ]
