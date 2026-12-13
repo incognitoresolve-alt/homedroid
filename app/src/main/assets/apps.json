@@ -1191,5 +1191,38 @@
                                         "lm-sensors"
                                     ]
                    }
+    },
+    {
+        "id":  "freqtrade",
+        "name":  "Freqtrade (Trading Bot)",
+        "description":  "Bot de trading algorithmique open-source avec interface web FreqUI, backtesting et mode simulation (dry-run) par defaut. Identifiants initiaux : trader / ChangeMe1234! (a modifier dans /var/lib/freqtrade/user_data/config.json).",
+        "port":  8098,
+        "size":  "≈ 480 MB",
+        "install":  "apk add --no-cache python3 py3-pip py3-numpy py3-pandas py3-scipy py3-cryptography gcc musl-dev python3-dev libffi-dev openssl-dev ta-lib ta-lib-dev git\nmkdir -p /var/lib/freqtrade /var/lib/freqtrade/user_data\npython3 -m venv --system-site-packages /var/lib/freqtrade/venv\n/var/lib/freqtrade/venv/bin/pip install --no-cache-dir --upgrade pip\n/var/lib/freqtrade/venv/bin/pip install --no-cache-dir freqtrade\n\nif [ ! -f /var/lib/freqtrade/user_data/config.json ]; then\n  /var/lib/freqtrade/venv/bin/freqtrade create-userdir --userdir /var/lib/freqtrade/user_data\n  cat \u003e /var/lib/freqtrade/user_data/config.json \u003c\u003c\u0027JSON\u0027\n{\n  \"max_open_trades\": 3,\n  \"stake_currency\": \"USDT\",\n  \"stake_amount\": 50,\n  \"tradable_balance_ratio\": 0.99,\n  \"fiat_display_currency\": \"EUR\",\n  \"dry_run\": true,\n  \"dry_run_wallet\": 1000,\n  \"timeframe\": \"15m\",\n  \"exchange\": {\n    \"name\": \"binance\",\n    \"key\": \"\",\n    \"secret\": \"\",\n    \"pair_whitelist\": [\"BTC/USDT\", \"ETH/USDT\", \"SOL/USDT\"],\n    \"pair_blacklist\": []\n  },\n  \"pairlists\": [{\"method\": \"StaticPairList\"}],\n  \"api_server\": {\n    \"enabled\": true,\n    \"listen_ip_address\": \"0.0.0.0\",\n    \"listen_port\": 8098,\n    \"verbosity\": \"error\",\n    \"enable_openapi\": false,\n    \"jwt_secret_key\": \"homedroid_change_me_jwt_secret\",\n    \"ws_token\": \"homedroid_change_me_ws_token\",\n    \"CORS_origins\": [],\n    \"username\": \"trader\",\n    \"password\": \"ChangeMe1234!\"\n  },\n  \"bot_name\": \"HomedroidBot\",\n  \"initial_state\": \"running\",\n  \"force_entry_enable\": false,\n  \"internals\": {\"process_throttle_secs\": 5}\n}\nJSON\nfi",
+        "uninstall":  "rm -rf /var/lib/freqtrade",
+        "data":  [
+                     "/var/lib/freqtrade"
+                 ],
+        "run":  [
+                    "/var/lib/freqtrade/venv/bin/freqtrade",
+                    "trade",
+                    "--config",
+                    "/var/lib/freqtrade/user_data/config.json",
+                    "--userdir",
+                    "/var/lib/freqtrade/user_data",
+                    "--strategy",
+                    "SampleStrategy"
+                ],
+        "env":  {
+                    "OMP_NUM_THREADS":  "4",
+                    "PYTHONUNBUFFERED":  "1"
+                },
+        "update":  {
+                       "kind":  "pip",
+                       "venv":  "/var/lib/freqtrade/venv",
+                       "packages":  [
+                                        "freqtrade"
+                                    ]
+                   }
     }
 ]
