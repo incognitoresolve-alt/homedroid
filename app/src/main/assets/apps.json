@@ -1235,5 +1235,33 @@
                                         "python3"
                                     ]
                    }
+    },
+    {
+        "id":  "animation-studio",
+        "name":  "Studio 3D \u0026 Dessin Animé",
+        "description":  "Suite autonome de création 3D et d\u0027animation (type Blender Web) accessible sur PC, tablette et mobile (port 8093 / https://studio.\u003cdomaine\u003e) avec stockage dans /media/Studio3D.",
+        "port":  8093,
+        "size":  "≈ 95 MB",
+        "install":  "apk add --no-cache python3 ffmpeg git curl\nmkdir -p /var/lib/animation-studio /media/Studio3D/projets /media/Studio3D/exports\nif [ ! -f /var/lib/animation-studio/editor/index.html ]; then\n  git clone --depth 1 --filter=blob:none --sparse https://github.com /tmp/tjs\n  cd /tmp/tjs \u0026\u0026 git sparse-checkout set editor build examples/jsm\n  mkdir -p /var/lib/animation-studio/www \u0026\u0026 cp -r editor build examples /var/lib/animation-studio/www/\n  rm -rf /tmp/tjs\nfi\npython3 -c \u0027\nimport pathlib\nb = pathlib.Path(\"/var/lib/animation-studio\")\n(b/\"www/index.html\").write_text(\"\"\"\u003c!doctype html\u003e\u003chtml lang=\"fr\"\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\"\u003e\u003ctitle\u003eStudio 3D \u0026 Dessin Anime\u003c/title\u003e\u003cstyle\u003ebody{font-family:system-ui;background:#0d1117;color:#e6edf3;padding:24px;max-width:760px;margin:auto}a{display:block;background:#161b22;border:1px solid #30363d;color:#58a6ff;padding:16px;border-radius:12px;margin:12px 0;text-decoration:none;font-weight:600}span{display:block;color:#8b949e;font-weight:400;font-size:.9rem;margin-top:4px}\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\u003ch1\u003eStudio 3D \u0026 Animation · Homedroid\u003c/h1\u003e\u003ca href=\"/editor/\"\u003eOuvrir le Studio 3D (Modelisation, Lumieres, Animation)\u003cspan\u003eEditeur 3D complet dans le navigateur · Export GLTF/GLB/JSON\u003c/span\u003e\u003c/a\u003e\u003ca href=\"/exports/\"\u003eMes Films \u0026 Rendus Video (/media/Studio3D/exports)\u003cspan\u003eTelechargez vos sequences MP4 et projets sauvegardes\u003c/span\u003e\u003c/a\u003e\u003c/body\u003e\u003c/html\u003e\"\"\")\n(b/\"srv.py\").write_text(\"\"\"import http.server, socketserver, os\nos.chdir(\"/var/lib/animation-studio/www\")\nos.symlink(\"/media/Studio3D/exports\", \"exports\") if not os.path.exists(\"exports\") else None\nclass H(http.server.SimpleHTTPRequestHandler):\n def log_message(self, *a): pass\nsocketserver.TCPServer((\"0.0.0.0\", 8093), H).serve_forever()\n\"\"\")\n\u0027\npython3 -c \"import os,re,subprocess; m=re.search(r\u0027([a-z0-9-]+\\.[a-z0-9.-]+\\.[a-z]{2,})\u0027, open(\u0027/var/log/cloudflared.log\u0027).read()) if os.path.exists(\u0027/var/log/cloudflared.log\u0027) else None; dom=re.sub(r\u0027^(hub|panel|turbo|trade|bot|btc|studio|\\*)\\.\u0027,\u0027\u0027,m.group(1)) if m else \u0027\u0027; os.makedirs(\u0027/etc/caddy/conf.d\u0027,exist_ok=True); open(\u0027/etc/caddy/conf.d/studio.caddy\u0027,\u0027w\u0027).write(f\u0027http://studio.{dom} {{ reverse_proxy 127.0.0.1:8093 }}\\n\u0027) if dom else None\"",
+        "uninstall":  "rm -rf /var/lib/animation-studio /etc/caddy/conf.d/studio.caddy",
+        "data":  [
+                     "/var/lib/animation-studio"
+                 ],
+        "run":  [
+                    "/usr/bin/python3",
+                    "/var/lib/animation-studio/srv.py"
+                ],
+        "storage":  {
+                        "path":  "/media/Studio3D",
+                        "label":  "Projets Studio 3D",
+                        "shared":  "Studio3D"
+                    },
+        "update":  {
+                       "kind":  "apk",
+                       "packages":  [
+                                        "python3",
+                                        "ffmpeg"
+                                    ]
+                   }
     }
 ]
