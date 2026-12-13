@@ -192,10 +192,8 @@ class SettingsActivity : MobileActivity() {
             s.done(); s.show()
         }.view)
 
-        val isColorOs = Build.MANUFACTURER.equals("OPPO", ignoreCase = true) ||
-            Build.MANUFACTURER.equals("OnePlus", ignoreCase = true) ||
-            Build.MANUFACTURER.equals("realme", ignoreCase = true)
-        if (isColorOs) phone.item(design.listRow(Icon.Info, getString(R.string.settings_coloros), getString(R.string.settings_coloros_body)) {
+        val isCustomRom = true // Compatible tous constructeurs (Oppo, Samsung, Xiaomi, Huawei, Pixel, Tablettes)
+        if (isCustomRom) phone.item(design.listRow(Icon.Info, getString(R.string.settings_coloros), getString(R.string.settings_coloros_body)) {
             val s = design.sheet(getString(R.string.settings_coloros), getString(R.string.settings_coloros_sheet_body))
             s.body.addView(design.text(getString(R.string.coloros_tip), TypeStyle.BodyMedium, p.onSurfaceVariant).apply {
                 setTextIsSelectable(true); background = design.shape(p.surfaceHighest, Shape.MD)
