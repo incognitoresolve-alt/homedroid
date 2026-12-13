@@ -1,0 +1,35 @@
+name: Build Custom Oppo Reno 10 APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21 & Android SDK/NDK & Go
+        run: |
+          chmod +x tools/setup-dev.sh tools/dev.sh native/build-all.sh gradlew
+          ./tools/setup-dev.sh --ndk --go
+
+      - name: Build Native Binaries (arm64-v8a)
+        run: |
+          source tools/dev.sh
+          ./native/build-all.sh arm64-v8a
+
+      - name: Assemble Debug APK (arm64-v8a)
+        run: |
+          source tools/dev.sh
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: homedroid-reno10-arm64
+          path: app/build/outputs/apk/debug/*.apk

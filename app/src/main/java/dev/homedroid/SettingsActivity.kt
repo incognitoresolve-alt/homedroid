@@ -251,6 +251,7 @@ class SettingsActivity : MobileActivity() {
     /** A language preference as the label shown in Settings. */
     private fun languageName(pref: String): String = when (LocaleCore.normalize(pref)) {
         LocaleCore.ENGLISH -> getString(R.string.settings_language_english)
+        LocaleCore.FRENCH -> getString(R.string.settings_language_french)
         LocaleCore.PORTUGUESE_BRAZIL -> getString(R.string.settings_language_portuguese)
         LocaleCore.ARABIC -> getString(R.string.settings_language_arabic)
         LocaleCore.TRADITIONAL_CHINESE -> getString(R.string.settings_language_chinese)
