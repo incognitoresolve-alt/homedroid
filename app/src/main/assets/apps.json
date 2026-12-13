@@ -1236,6 +1236,12 @@
         "run":  [
                     "/bin/sh",
                     "/var/lib/btc-solo/start.sh"
-                ]
+                ],
+        "update":  {
+                       "kind":  "apk",
+                       "packages":  [
+                                        "python3"
+                                    ]
+                   }
     }
 ]
