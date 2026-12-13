@@ -2,17 +2,17 @@
 <resources>
     <string name="app_name">Homedroid</string>
     <!-- Kept for older layouts; the live screens use the keys below. -->
-    <string name="start">Start server</string>
-    <string name="stop">Stop server</string>
+    <string name="start">Démarrer le serveur</string>
+    <string name="stop">Arrêter le serveur</string>
     <string name="apps">Apps (Jellyfin, Home Assistant…)</string>
     <string name="ssh">SSH server (port 8022)</string>
     <string name="web">Web server – Caddy (port 8080)</string>
-    <string name="autostart">Start on boot</string>
+    <string name="autostart">Démarrer au démarrage</string>
     <string name="token">Cloudflare tunnel token</string>
     <string name="keys">SSH authorized_keys (one public key per line)</string>
-    <string name="save">Save &amp; apply</string>
+    <string name="save">Enregistrer et appliquer</string>
     <string name="battery">Allow running in background</string>
-    <string name="logs">Logs</string>
+    <string name="logs">Journaux</string>
     <string name="phantom_tip">Android 12+ kills apps with many child processes. Run once from a PC:\n\nAndroid 14+: Developer options → Disable child process restrictions\n\nAndroid 12–13:\nadb shell device_config set_sync_disabled_for_tests persistent\nadb shell device_config put activity_manager max_phantom_processes 2147483647</string>
     <string name="ipcam_start">Enable IPCam camera and microphone access</string>
     <string name="ipcam_stop">Stop IPCam access</string>
@@ -23,18 +23,18 @@
     <string name="widget_services">Services</string>
 
     <!-- Shared chrome: every screen, sheet and dialog. -->
-    <string name="common_back">Back</string>
-    <string name="common_cancel">Cancel</string>
-    <string name="common_done">Done</string>
-    <string name="common_save">Save</string>
-    <string name="common_saved">Saved</string>
+    <string name="common_back">Retour</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_done">Terminé</string>
+    <string name="common_save">Enregistrer</string>
+    <string name="common_saved">Enregistré</string>
     <string name="common_saved_restarting">%1$s. Services are restarting.</string>
-    <string name="common_copy">Copy</string>
-    <string name="common_close">Close</string>
-    <string name="common_change">Change</string>
-    <string name="common_restart">Restart</string>
-    <string name="common_password">Password</string>
-    <string name="common_settings">Settings</string>
+    <string name="common_copy">Copier</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_change">Modifier</string>
+    <string name="common_restart">Redémarrer</string>
+    <string name="common_password">Mot de passe</string>
+    <string name="common_settings">Paramètres</string>
     <string name="common_close_sheet">Close sheet</string>
     <string name="common_something_wrong">Something went wrong</string>
     <string name="common_show_field">Show %1$s</string>
@@ -43,14 +43,14 @@
     <string name="common_copied">%1$s copied</string>
 
     <!-- Bottom navigation. -->
-    <string name="nav_overview">Overview</string>
-    <string name="nav_apps">Apps</string>
-    <string name="nav_settings">Settings</string>
+    <string name="nav_overview">Aperçu</string>
+    <string name="nav_apps">Applications</string>
+    <string name="nav_settings">Paramètres</string>
 
     <!-- Activity labels in the launcher, recents and the share sheet. -->
-    <string name="label_apps">Apps</string>
-    <string name="label_settings">Settings</string>
-    <string name="label_dashboard">Control panel</string>
+    <string name="label_apps">Applications</string>
+    <string name="label_settings">Paramètres</string>
+    <string name="label_dashboard">Panneau de contrôle</string>
     <string name="label_lock">Homedroid</string>
     <string name="label_dock">Dock</string>
 
@@ -60,22 +60,22 @@
     <string name="home_doze_title">Other devices may lose the connection</string>
     <string name="home_doze_body">Battery optimization pauses the network with the screen off. Allow background activity so Jellyfin and your other services keep answering.</string>
     <string name="home_doze_action">Allow</string>
-    <string name="home_vitals">Vitals</string>
-    <string name="home_battery">Battery</string>
-    <string name="home_temperature">Temperature</string>
-    <string name="home_cpu">CPU</string>
-    <string name="home_memory">Memory</string>
-    <string name="home_storage">Storage</string>
-    <string name="home_network">Network</string>
+    <string name="home_vitals">État système</string>
+    <string name="home_battery">Batterie</string>
+    <string name="home_temperature">Température</string>
+    <string name="home_cpu">Processeur</string>
+    <string name="home_memory">Mémoire</string>
+    <string name="home_storage">Stockage</string>
+    <string name="home_network">Réseau</string>
     <string name="home_services">Services</string>
     <string name="home_no_services">No services running</string>
     <string name="home_no_services_body">SSH, web hosting, tunnels and your apps appear here once the server starts.</string>
     <string name="home_service_logs">Service logs</string>
     <string name="home_service_logs_body">Recent activity from every service</string>
     <string name="home_quick_actions">Quick actions</string>
-    <string name="home_control_panel">Control panel</string>
+    <string name="home_control_panel">Panneau de contrôle</string>
     <string name="home_control_panel_body">Every setting and module</string>
-    <string name="home_files">Files</string>
+    <string name="home_files">Fichiers</string>
     <string name="home_files_body">Browse and upload</string>
     <string name="home_ai">AI &amp; routines</string>
     <string name="home_ai_body">Models, chat, briefs</string>
@@ -83,26 +83,26 @@
     <string name="home_deploys_body">Host projects from Git</string>
     <string name="home_phones">Your phones</string>
     <string name="home_phones_body">Pair and manage a cluster</string>
-    <string name="home_camera">Camera</string>
+    <string name="home_camera">Caméra</string>
     <string name="home_camera_body">Live view and recordings</string>
     <string name="home_camera_toggle">Camera &amp; microphone access</string>
     <string name="home_camera_toggle_body">Lets the control panel use this phone\'s camera</string>
-    <string name="home_tools">Tools</string>
+    <string name="home_tools">Outils</string>
     <string name="home_tools_body">More ways to put this phone to work</string>
     <string name="home_dock">Dock</string>
     <string name="home_dock_body">Standby clock and status while charging</string>
     <string name="home_macropads">MacroPads</string>
     <string name="home_macropads_body">Control your PC with custom buttons</string>
-    <string name="home_offline">Offline</string>
-    <string name="home_online">Online</string>
-    <string name="home_needs_attention">Needs attention</string>
-    <string name="home_start_server">Start server</string>
-    <string name="home_stop_server">Stop server</string>
-    <string name="home_open_dashboard">Open dashboard</string>
+    <string name="home_offline">Hors ligne</string>
+    <string name="home_online">En ligne</string>
+    <string name="home_needs_attention">Action requise</string>
+    <string name="home_start_server">Démarrer le serveur</string>
+    <string name="home_stop_server">Arrêter le serveur</string>
+    <string name="home_open_dashboard">Ouvrir le tableau de bord</string>
     <string name="home_connect_wifi">Connect to Wi-Fi to reach the dashboard from your other devices.</string>
     <string name="home_connect_wifi_share">Connect to Wi-Fi to share an address</string>
     <string name="home_dashboard_address">Dashboard address</string>
-    <string name="home_share">Share</string>
+    <string name="home_share">Partager</string>
     <string name="home_share_text">Homedroid dashboard: %1$s</string>
     <string name="home_share_title">Share dashboard</string>
     <string name="home_dashboard_login">Dashboard login</string>
@@ -151,9 +151,9 @@
     </plurals>
 
     <!-- Service states and names shared by Overview and Settings. -->
-    <string name="state_running">Running</string>
-    <string name="state_starting">Starting</string>
-    <string name="state_stopped">Stopped</string>
+    <string name="state_running">En cours</string>
+    <string name="state_starting">Démarrage</string>
+    <string name="state_stopped">Arrêté</string>
     <string name="state_retrying">Retrying</string>
     <string name="service_ssh">SSH &amp; SFTP</string>
     <string name="service_web">Web hosting</string>
@@ -172,22 +172,23 @@
     <string name="lock_biometric_title">Unlock Homedroid</string>
     <string name="lock_use_pin">Use PIN</string>
 
-    <string name="settings_language">Language</string>
+    <string name="settings_language">Langue</string>
     <string name="settings_language_body">Language for the main phone app screens. English is selected by default; Português (Brasil), العربية, 繁體中文（台灣）, Español and Русский are also available. The dashboard and help pages are still in English, and some phone screens are not translated yet.</string>
     <string name="settings_language_follows">System default follows the phone (%1$s).</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Langue du système</string>
     <string name="settings_language_english">English</string>
+    <string name="settings_language_french">Français</string>
     <string name="settings_language_portuguese">Português (Brasil)</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_chinese">繁體中文（台灣）</string>
     <string name="settings_language_spanish">Español</string>
     <string name="settings_language_russian">Русский</string>
-    <string name="settings_display">Display</string>
-    <string name="settings_theme">Theme</string>
+    <string name="settings_display">Affichage</string>
+    <string name="settings_theme">Thème</string>
     <string name="settings_theme_body">OLED black saves power and is gentlest on OLED screens</string>
     <string name="settings_theme_auto">Auto</string>
-    <string name="settings_theme_light">Light</string>
-    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
     <string name="settings_theme_oled">OLED</string>
     <string name="settings_wallpaper">Wallpaper colours</string>
     <string name="settings_wallpaper_body">Match the colours of your phone\'s wallpaper</string>
@@ -197,8 +198,8 @@
     <string name="settings_standby">Standby after</string>
     <string name="settings_standby_body">Time without a touch before the Overview dims</string>
     <string name="settings_dock_note">Dock mode has its own, stronger OLED care for phones that stay on a stand all day.</string>
-    <string name="settings_server">Server</string>
-    <string name="settings_start_on_boot">Start on boot</string>
+    <string name="settings_server">Serveur</string>
+    <string name="settings_start_on_boot">Démarrer au démarrage</string>
     <string name="settings_start_on_boot_body">Bring the server back when this phone restarts</string>
     <string name="settings_memory_logs">Keep logs in memory only</string>
     <string name="settings_memory_logs_body">Spares the phone\'s storage. Service, install, SSH and web access logs are lost when the server restarts</string>
@@ -240,7 +241,7 @@
     <string name="settings_lock_immediately">Immediately</string>
     <string name="settings_lock_minutes_value">%1$d min</string>
     <string name="settings_lock_seconds_value">%1$d s</string>
-    <string name="settings_access">Access</string>
+    <string name="settings_access">Accès</string>
     <string name="settings_dashboard_password">Dashboard password</string>
     <string name="settings_dashboard_password_body">Change it and sign out browsers</string>
     <string name="settings_ssh_keys">SSH public keys</string>
@@ -256,7 +257,7 @@
     <string name="settings_phantom">Keep services reliable</string>
     <string name="settings_phantom_body">One-time Android setup from a computer</string>
     <string name="settings_phantom_sheet_body">Android 12 and newer stop apps that run many processes. Do this once from a computer with adb.</string>
-    <string name="settings_about">About</string>
+    <string name="settings_about">À propos</string>
     <string name="settings_updates">App updates</string>
     <string name="settings_updates_body">Check for an update or install an APK</string>
     <string name="settings_version">Homedroid %1$s\nYour old phone, now a home server.</string>
@@ -277,8 +278,8 @@
     <string name="settings_mcp_readonly_body">Read-only: assistants can look but not change anything</string>
     <string name="settings_battery_ok">Battery optimization is off for Homedroid</string>
     <string name="settings_battery_action">Allow it so your server keeps running with the screen off</string>
-    <string name="settings_allowed">Allowed</string>
-    <string name="settings_action_needed">Action needed</string>
+    <string name="settings_allowed">Autorisé</string>
+    <string name="settings_action_needed">Action requise</string>
     <string name="settings_repeater_creating">Creating the Wi-Fi network…</string>
     <string name="settings_repeater_on_snackbar">On. It starts with the server.</string>
     <string name="settings_repeater_permission">The repeater needs permission to create a Wi-Fi network</string>
@@ -345,7 +346,7 @@
     <string name="settings_keys_private">That\'s a private key. Paste the public key (.pub) instead.</string>
     <string name="settings_keys_error">Couldn\'t save the SSH keys</string>
     <string name="settings_keys_saved">SSH keys saved</string>
-    <string name="apps_search">Search apps</string>
+    <string name="apps_search">Rechercher des applications</string>
     <string name="apps_no_matches">No matching apps</string>
     <string name="apps_mosquitto_description">MQTT broker for Home Assistant, Zigbee2MQTT and other smart home devices.</string>
     <string name="apps_mosquitto_resource_note">Memory use grows with connected devices and queued messages.</string>
@@ -363,7 +364,7 @@
     <string name="minecraft_settings_join">Join from a Java Edition client at %1$s on port %2$d</string>
     <string name="minecraft_settings_version">Paper %1$s · Java %2$d is installed</string>
     <string name="minecraft_settings_address_unknown">this phone\'s address</string>
-    <string name="minecraft_settings_memory">Memory</string>
+    <string name="minecraft_settings_memory">Mémoire</string>
     <string name="minecraft_settings_memory_supporting">Java heap, %1$d to %2$d MB</string>
     <string name="minecraft_settings_memory_value">%1$d MB</string>
     <string name="minecraft_settings_memory_help">More memory helps large worlds and leaves less for the rest of the phone.</string>
@@ -374,7 +375,7 @@
     <string name="minecraft_settings_online_supporting">Only genuine Microsoft accounts can join. Turn it off to let any name join.</string>
     <string name="minecraft_settings_motd">Server name</string>
     <string name="minecraft_settings_motd_supporting">Shown in the server list, up to %1$d characters</string>
-    <string name="minecraft_settings_save">Save</string>
+    <string name="minecraft_settings_save">Enregistrer</string>
     <string name="minecraft_settings_saved">Server settings saved</string>
     <string name="minecraft_settings_saved_restart">Server settings saved. The server is restarting.</string>
     <string name="minecraft_settings_unchanged">Nothing changed</string>
@@ -494,7 +495,7 @@
     <string name="apps_setup_login_title">Set up %1$s login</string>
     <string name="apps_setup_login_hint">Port %2$d stays closed until you create the administrator account for %1$s.</string>
     <string name="apps_setup_login_username">Username</string>
-    <string name="apps_setup_login_password">Password</string>
+    <string name="apps_setup_login_password">Mot de passe</string>
     <string name="apps_setup_login_confirm_password">Confirm password</string>
     <string name="apps_setup_login_submit">Create login</string>
     <string name="apps_setup_login_saving">Creating login…</string>
