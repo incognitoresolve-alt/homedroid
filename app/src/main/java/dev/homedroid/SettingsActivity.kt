@@ -201,10 +201,11 @@ class SettingsActivity : MobileActivity() {
                 setTextIsSelectable(true); background = design.shape(p.surfaceHighest, Shape.MD)
                 setPadding(design.dp(Space.MD), design.dp(Space.MD), design.dp(Space.MD), design.dp(Space.MD))
             }, design.lp(top = Space.SM))
-            s.action(getString(R.string.coloros_open_settings)) {
+            s.actions(getString(R.string.coloros_open_settings), secondary = getString(R.string.common_close)) {
                 systemSettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                true
             }
-            s.done(); s.show()
+            s.show()
         }.view)
 
         // About
