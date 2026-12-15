@@ -8,13 +8,22 @@ class AppsTest {
     @Test fun parsesRealCatalogWithValidUpdateSpecs() {
         val file = listOf(File("src/main/assets/apps.json"), File("app/src/main/assets/apps.json")).first(File::isFile)
         val catalog = Apps.parse(file.readText())
-        assertEquals(21, catalog.size)
+        assertEquals(26, catalog.size)
 
         val byId = catalog.associateBy { it.id }
         assertEquals("apk", byId.getValue("jellyfin").update.kind)
         assertEquals(listOf("jellyfin", "jellyfin-web", "jellyfin-ffmpeg", "fontconfig", "font-dejavu", "harfbuzz"), byId.getValue("jellyfin").update.packages)
         assertEquals("apk", byId.getValue("qbittorrent").update.kind)
         assertEquals("apk", byId.getValue("adguard").update.kind)
+
+        val ai = byId.getValue("ai-code-studio")
+        assertEquals(8092, ai.port)
+        assertEquals(listOf("/var/lib/ai-code-studio"), ai.data)
+        val aiSrc = String(java.util.Base64.getDecoder().decode(
+            ai.install.substringAfter("echo '").substringBefore("' | base64 -d")))
+        assertTrue("ai-code-studio's srv.py must contain real code, not a single comment line", aiSrc.lines().size > 100)
+        assertTrue(aiSrc.contains("ThreadingHTTPServer"))
+        assertEquals(8093, byId.getValue("animation-studio").port)
 
         val aria2 = byId.getValue("aria2")
         assertEquals(6800, aria2.port)

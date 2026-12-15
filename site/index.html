@@ -638,6 +638,36 @@
 <td><span class="cpu low">low</span></td>
 <td>About 21 MB idle; a sync uses a little CPU for a moment.</td>
 </tr>
+<tr>
+<th scope="row">Universal Device Turbo</th>
+<td>20–50 MB</td>
+<td><span class="cpu low">low</span></td>
+<td>Runs a periodic tuning pass and an ADB helper; idle between runs.</td>
+</tr>
+<tr>
+<th scope="row">Trading Suite Pro</th>
+<td>300–700 MB</td>
+<td><span class="cpu medium">medium</span></td>
+<td>Freqtrade keeps market data in memory; strategies and backtests keep a core busy.</td>
+</tr>
+<tr>
+<th scope="row">Bitcoin Solo Cluster</th>
+<td>20–60 MB</td>
+<td><span class="cpu high">high</span></td>
+<td>The miner keeps every core busy while it runs; memory stays small.</td>
+</tr>
+<tr>
+<th scope="row">Studio Cinéma 3D/2D</th>
+<td>60–200 MB idle, more while encoding</td>
+<td><span class="cpu high">high</span></td>
+<td>FFmpeg uses every core while it encodes a film; idle otherwise.</td>
+</tr>
+<tr>
+<th scope="row">BorisMind</th>
+<td>80–300 MB</td>
+<td><span class="cpu medium">medium</span></td>
+<td>The chat server stays light; the Aider agent and a running model use more CPU and memory.</td>
+</tr>
 </tbody>
 </table>
 </div>
